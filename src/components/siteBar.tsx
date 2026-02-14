@@ -2,18 +2,18 @@ import {
   Header, 
   Container, 
   IconContainer, 
-  PackageIcon,
   Content, 
   Title, 
   Subtitle 
 } from "./siteBar.styles";
+import { Package } from "lucide-react";
 
 const SiteBar = () => {
   return (
     <Header>
       <Container>
         <IconContainer>
-          <PackageIcon />
+          <Package size={40} />
         </IconContainer>
         <Content>
           <Title>ShipQuote</Title>
