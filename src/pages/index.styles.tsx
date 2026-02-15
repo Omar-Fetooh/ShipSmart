@@ -12,3 +12,20 @@ export const StyledIndexDiv = styled.div`
 export const StyledIndexH1 = styled.h1`
     font-size: 50px;
 `
+
+export const StyledIndexContainer = styled.div`
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    @media (max-width: 1024px) {
+        flex-direction: column;
+        align-items: center;
+    }
+`

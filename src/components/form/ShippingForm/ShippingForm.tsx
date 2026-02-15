@@ -1,19 +1,20 @@
-import { Package, ChevronRight, ChevronLeft } from "lucide-react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronLeft, ChevronRight, Package } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import styled from "styled-components";
+import { z } from "zod";
+import { useQuote } from "../../../contexts/QuoteContext";
 import { StepIndicator } from "../../StepIndicator";
+import { DestinationStep } from "../DestinationStep";
+import { OriginStep } from "../OriginStep";
+import { PackageStep } from "../PackageStep";
 import {
     FormHeader,
     FormHeaderSubtitle,
     FormHeaderTitle,
     ShippingFormContainer
 } from "./ShippingFrom.styles";
-import { FormProvider, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { useState } from "react";
-import { OriginStep } from "../OriginStep";
-import { DestinationStep } from "../DestinationStep";
-import { PackageStep } from "../PackageStep";
-import styled from "styled-components";
 
 const ButtonGroup = styled.div`
     display: flex;
@@ -76,10 +77,10 @@ export type Quote = z.infer<typeof QuoteSchema>;
 export const ShippingForm = () => {
     const STEPS = ["Origin", "Destination", "Package"];
     const [currentStep, setCurrentStep] = useState(1);
-
+    const { setQuoteData } = useQuote()
     const form = useForm<Quote>({
         resolver: zodResolver(QuoteSchema),
-        mode: "onChange",
+        mode: "onSubmit",
         defaultValues: {
             originCountryName: "",
             originCityName: "",
@@ -92,8 +93,39 @@ export const ShippingForm = () => {
 
     const watchedValues = form.watch();
 
-    console.log("watchedValues",watchedValues)
+    const {
+        originCountryName,
+        originCityName,
+        destinationCountryName,
+        destinationCityName,
+        weight,
+        dimensions
+    } = watchedValues;
 
+    useEffect(() => {
+        setQuoteData({
+            originCountryName: originCountryName || "",
+            originCityName: originCityName || "",
+            destinationCountryName: destinationCountryName || "",
+            destinationCityName: destinationCityName || "",
+            weight: weight || 0,
+            dimensions: {
+                length: dimensions?.length || 0,
+                width: dimensions?.width || 0,
+                height: dimensions?.height || 0,
+            },
+        });
+    }, [
+        originCountryName,
+        originCityName,
+        destinationCountryName,
+        destinationCityName,
+        weight,
+        dimensions?.length,
+        dimensions?.width,
+        dimensions?.height,
+        setQuoteData
+    ]);
     const isStepValid = () => {
         if (currentStep === 1) {
             return !!watchedValues.originCountryName && !!watchedValues.originCityName;
@@ -102,10 +134,10 @@ export const ShippingForm = () => {
             return !!watchedValues.destinationCountryName && !!watchedValues.destinationCityName;
         }
         if (currentStep === 3) {
-            return (watchedValues.weight || 0) > 0 && 
-                   (watchedValues.dimensions?.length || 0) > 0 && 
-                   (watchedValues.dimensions?.width || 0) > 0 && 
-                   (watchedValues.dimensions?.height || 0) > 0;
+            return (watchedValues.weight || 0) > 0 &&
+                (watchedValues.dimensions?.length || 0) > 0 &&
+                (watchedValues.dimensions?.width || 0) > 0 &&
+                (watchedValues.dimensions?.height || 0) > 0;
         }
         return false;
     };
@@ -144,7 +176,7 @@ export const ShippingForm = () => {
                             <FormHeaderSubtitle>Get instant shipping rates</FormHeaderSubtitle>
                         </div>
                     </FormHeader>
- 
+
                     <div style={{ width: '100%', marginBottom: '2rem' }}>
                         <StepIndicator currentStep={currentStep} steps={STEPS} />
                     </div>

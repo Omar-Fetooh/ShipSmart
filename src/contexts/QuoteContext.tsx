@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 
 export interface Dimensions {
   length: number;
@@ -18,7 +18,7 @@ export interface QuoteData {
 interface QuoteContextType {
   quoteData: QuoteData;
   setQuoteData: (data: Partial<QuoteData>) => void;
-  updateDimensions: (dimensions: Partial<Dimensions>) => void;
+  // updateDimensions: (dimensions: Partial<Dimensions>) => void;
   resetQuote: () => void;
 }
 
@@ -40,29 +40,20 @@ const initialQuoteData: QuoteData = {
 function QuoteProvider({ children }: { children: ReactNode }) {
   const [quoteData, setQuoteDataInternal] = useState<QuoteData>(initialQuoteData);
 
-  const setQuoteData = (data: Partial<QuoteData>) => {
+  const setQuoteData = useCallback((data: Partial<QuoteData>) => {
     setQuoteDataInternal((prev) => ({
       ...prev,
       ...data,
+      dimensions: data.dimensions ? { ...prev.dimensions, ...data.dimensions } : prev.dimensions
     }));
-  };
+  }, []);
 
-  const updateDimensions = (dimensions: Partial<Dimensions>) => {
-    setQuoteDataInternal((prev) => ({
-      ...prev,
-      dimensions: {
-        ...prev.dimensions,
-        ...dimensions,
-      },
-    }));
-  };
-
-  const resetQuote = () => {
+  const resetQuote = useCallback(() => {
     setQuoteDataInternal(initialQuoteData);
-  };
+  }, []);
 
   return (
-    <QuoteContext.Provider value={{ quoteData, setQuoteData, updateDimensions, resetQuote }}>
+    <QuoteContext.Provider value={{ quoteData, setQuoteData, resetQuote }}>
       {children}
     </QuoteContext.Provider>
   );

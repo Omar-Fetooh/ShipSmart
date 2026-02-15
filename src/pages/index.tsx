@@ -1,12 +1,16 @@
 import SiteBar from "../components/siteBar"
-import { StyledIndexDiv } from "./index.styles"
+import { StyledIndexContainer, StyledIndexDiv } from "./index.styles"
 import { ShippingForm } from "../components/form/ShippingForm/ShippingForm"
+import ShipmentSummary from "../components/ShipmentSummary"
 
 const Index = () => {
     return (
         <StyledIndexDiv>
             <SiteBar />
-            <ShippingForm />
+            <StyledIndexContainer>
+                <ShippingForm />
+                <ShipmentSummary />
+            </StyledIndexContainer>
         </StyledIndexDiv>
     )
 }

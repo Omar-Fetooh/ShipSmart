@@ -13,8 +13,8 @@ export const ShippingFormContainer = styled.div`
     padding: 2.5rem;
     background-color: #ffffff;
     border-radius: 1.25rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
-    border: 1px solid rgba(229, 231, 235, 0.5);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
     animation: ${fadeIn} 0.5s ease-out;
 `;
 
