@@ -55,6 +55,7 @@ const SuccessButton = styled(BaseButton)`
     background-color: #10b981;
     color: white;
     &:hover { background-color: #059669; }
+    &:disabled { background-color: #a7f3d0; cursor: not-allowed; }
 `;
 
 const QuoteSchema = z.object({
@@ -70,7 +71,7 @@ const QuoteSchema = z.object({
     }),
 });
 
-type Quote = z.infer<typeof QuoteSchema>;
+export type Quote = z.infer<typeof QuoteSchema>;
 
 export const ShippingForm = () => {
     const STEPS = ["Origin", "Destination", "Package"];
@@ -78,6 +79,7 @@ export const ShippingForm = () => {
 
     const form = useForm<Quote>({
         resolver: zodResolver(QuoteSchema),
+        mode: "onChange",
         defaultValues: {
             originCountryName: "",
             originCityName: "",
@@ -87,6 +89,26 @@ export const ShippingForm = () => {
             dimensions: { length: 0, width: 0, height: 0 },
         },
     });
+
+    const watchedValues = form.watch();
+
+    console.log("watchedValues",watchedValues)
+
+    const isStepValid = () => {
+        if (currentStep === 1) {
+            return !!watchedValues.originCountryName && !!watchedValues.originCityName;
+        }
+        if (currentStep === 2) {
+            return !!watchedValues.destinationCountryName && !!watchedValues.destinationCityName;
+        }
+        if (currentStep === 3) {
+            return (watchedValues.weight || 0) > 0 && 
+                   (watchedValues.dimensions?.length || 0) > 0 && 
+                   (watchedValues.dimensions?.width || 0) > 0 && 
+                   (watchedValues.dimensions?.height || 0) > 0;
+        }
+        return false;
+    };
 
     const onSubmit = (data: Quote) => {
         console.log("Form Data:", data);
@@ -122,7 +144,7 @@ export const ShippingForm = () => {
                             <FormHeaderSubtitle>Get instant shipping rates</FormHeaderSubtitle>
                         </div>
                     </FormHeader>
-
+ 
                     <div style={{ width: '100%', marginBottom: '2rem' }}>
                         <StepIndicator currentStep={currentStep} steps={STEPS} />
                     </div>
@@ -144,11 +166,12 @@ export const ShippingForm = () => {
                             <PrimaryButton
                                 type="button"
                                 onClick={nextStep}
+                                disabled={!isStepValid()}
                             >
                                 Next <ChevronRight size={20} />
                             </PrimaryButton>
                         ) : (
-                            <SuccessButton type="submit">
+                            <SuccessButton type="submit" disabled={!isStepValid()}>
                                 Get Quote
                             </SuccessButton>
                         )}

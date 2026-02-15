@@ -1,5 +1,6 @@
 import { Package } from "lucide-react";
 import { useFormContext } from "react-hook-form";
+import type { Quote } from "./ShippingForm/ShippingForm";
 import {
     ErrorText,
     FieldWrapper,
@@ -10,7 +11,7 @@ import {
 } from "./OriginStep.styles";
 
 export const PackageStep = () => {
-    const { register, formState: { errors } } = useFormContext();
+    const { register, formState: { errors } } = useFormContext<Quote>();
 
     return (
         <OriginStepContainer>
@@ -25,7 +26,7 @@ export const PackageStep = () => {
                     id="weight"
                     placeholder="e.g. 10"
                     $error={!!errors.weight}
-                    {...register("weight")}
+                    {...register("weight", { valueAsNumber: true })}
                     type="number"
                     min={0.1}
                     step={0.1}
@@ -42,14 +43,14 @@ export const PackageStep = () => {
                     <StyledInput
                         id="length"
                         placeholder="e.g. 10"
-                        $error={!!errors.length}
-                        {...register("length")}
+                        $error={!!(errors.dimensions as any)?.length}
+                        {...register("dimensions.length", { valueAsNumber: true })}
                         type="number"
                         min={0.1}
                         step={0.1}
                     />
-                    {errors.length && (
-                        <ErrorText>{String(errors.length.message)}</ErrorText>
+                    {(errors.dimensions as any)?.length && (
+                        <ErrorText>{String((errors.dimensions as any).length.message)}</ErrorText>
                     )}
                 </FieldWrapper>
 
@@ -57,14 +58,14 @@ export const PackageStep = () => {
                     <StyledInput
                         id="width"
                         placeholder="e.g. 10"
-                        $error={!!errors.width}
-                        {...register("width")}
+                        $error={!!(errors.dimensions as any)?.width}
+                        {...register("dimensions.width", { valueAsNumber: true })}
                         type="number"
                         min={0.1}
                         step={0.1}
                     />
-                    {errors.width && (
-                        <ErrorText>{String(errors.width.message)}</ErrorText>
+                    {(errors.dimensions as any)?.width && (
+                        <ErrorText>{String((errors.dimensions as any).width.message)}</ErrorText>
                     )}
                 </FieldWrapper>
 
@@ -72,14 +73,14 @@ export const PackageStep = () => {
                     <StyledInput
                         id="height"
                         placeholder="e.g. 10"
-                        $error={!!errors.height}
-                        {...register("height")}
+                        $error={!!(errors.dimensions as any)?.height}
+                        {...register("dimensions.height", { valueAsNumber: true })}
                         type="number"
                         min={0.1}
                         step={0.1}
                     />
-                    {errors.height && (
-                        <ErrorText>{String(errors.height.message)}</ErrorText>
+                    {(errors.dimensions as any)?.height && (
+                        <ErrorText>{String((errors.dimensions as any).height.message)}</ErrorText>
                     )}
                 </FieldWrapper>
             </div>
