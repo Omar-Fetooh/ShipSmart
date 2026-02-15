@@ -24,8 +24,15 @@ export const StyledIndexContainer = styled.div`
     max-width: 1200px;
     margin: 0 auto;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 768px) {
         flex-direction: column;
         align-items: center;
     }
+`
+
+export const MainContentWrapper = styled.div`
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 2rem;
 `

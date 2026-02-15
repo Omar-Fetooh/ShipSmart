@@ -13,7 +13,6 @@ export const StepHeader = styled.div`
   align-items: center;
   gap: 0.875rem;
   color: #111827;
-  margin-bottom: 0.25rem;
 
   svg {
     color: #2563eb;

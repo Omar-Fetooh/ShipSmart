@@ -10,7 +10,7 @@ export const ShippingFormContainer = styled.div`
     flex-direction: column;
     width: 100%;
     max-width: 600px;
-    padding: 2.5rem;
+    padding: 1.25rem;
     background-color: #ffffff;
     border-radius: 1.25rem;
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
@@ -22,7 +22,7 @@ export const FormHeader = styled.div`
     display: flex;
     align-items: center;
     gap: 1.25rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.25rem;
     width: 100%;
 `;
 
@@ -55,7 +55,7 @@ export const ButtonGroup = styled.div`
     display: flex;
     justify-content: space-between;
     width: 100%;
-    margin-top: 2.5rem;
+    margin-top: 1.25rem;
     gap: 1rem;
     padding-top: 1.5rem;
     border-top: 1px solid #f3f4f6;

@@ -1,5 +1,5 @@
 import SiteBar from "../components/siteBar"
-import { StyledIndexContainer, StyledIndexDiv } from "./index.styles"
+import { StyledIndexContainer, StyledIndexDiv, MainContentWrapper } from "./index.styles"
 import { ShippingForm } from "../components/form/ShippingForm/ShippingForm"
 import ShipmentSummary from "../components/ShipmentSummary"
 import ResultsSection from "../components/ResultsSection"
@@ -20,7 +20,7 @@ interface CourierResult {
 const Index = () => {
     const [results, setResults] = useState<CourierResult[] | null>(null);
     const [loading, setLoading] = useState(false);
-    const {quoteData} = useQuote()
+    const { quoteData } = useQuote()
 
 
     const handleSearch = useCallback(() => {
@@ -37,11 +37,13 @@ const Index = () => {
     return (
         <StyledIndexDiv>
             <SiteBar />
-            <StyledIndexContainer>
-                <ShippingForm onSearch={handleSearch}/>
-                <ShipmentSummary />
-            </StyledIndexContainer>
-            <ResultsSection results={results} loading={loading} />
+            <MainContentWrapper>
+                <StyledIndexContainer>
+                    <ShippingForm onSearch={handleSearch} />
+                    <ShipmentSummary />
+                </StyledIndexContainer>
+                <ResultsSection results={results} loading={loading} />
+            </MainContentWrapper>
         </StyledIndexDiv>
     )
 }

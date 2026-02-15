@@ -10,6 +10,14 @@ export const ResultsContainer = styled.div`
     width: 100%;
     max-width: 1200px;
     margin: 2rem auto 0;
+    padding: 0 1rem; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 2rem auto 0;
+    @media (min-width: 768px) {
+        padding: 0 2rem;
+    }
 `;
 
 export const Title = styled.h3`

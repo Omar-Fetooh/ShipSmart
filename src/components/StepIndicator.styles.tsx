@@ -4,7 +4,7 @@ export const IndicatorContainer = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 0.25rem;
   width: 100%;
 `;
 
