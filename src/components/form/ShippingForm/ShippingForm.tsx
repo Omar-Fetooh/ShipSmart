@@ -74,7 +74,7 @@ const QuoteSchema = z.object({
 
 export type Quote = z.infer<typeof QuoteSchema>;
 
-export const ShippingForm = () => {
+export const ShippingForm = ({onSearch}: {onSearch: () => void}) => {
     const STEPS = ["Origin", "Destination", "Package"];
     const [currentStep, setCurrentStep] = useState(1);
     const { setQuoteData } = useQuote()
@@ -143,6 +143,7 @@ export const ShippingForm = () => {
     };
 
     const onSubmit = (data: Quote) => {
+        onSearch();
         console.log("Form Data:", data);
     };
 
