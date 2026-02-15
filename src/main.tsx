@@ -4,10 +4,15 @@ import './index.css'
 import App from './App.tsx'
 import { QuoteProvider } from './contexts/QuoteContext.tsx'
 
+import { ThemeProvider } from 'styled-components'
+import { theme } from './theme.ts'
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <QuoteProvider>
-      <App />
-    </QuoteProvider>
+    <ThemeProvider theme={theme}>
+      <QuoteProvider>
+        <App />
+      </QuoteProvider>
+    </ThemeProvider>
   </StrictMode>,
 )

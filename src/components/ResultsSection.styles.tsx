@@ -7,14 +7,13 @@ const shimmer = keyframes`
 
 export const ResultsContainer = styled.div`
     margin-top: 2rem;
-    width: 100%;
+    width: 80%;
     max-width: 1200px;
-    margin: 2rem auto 0;
+    margin: 2rem auto ;
     padding: 0 1rem; 
     display: flex;
     flex-direction: column;
     justify-content: center;
-    margin: 2rem auto 0;
     @media (min-width: 768px) {
         padding: 0 2rem;
     }
