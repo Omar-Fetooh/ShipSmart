@@ -38,7 +38,7 @@ export const PackageStep = () => {
 
 
             <div style={{ display: 'flex', flexDirection: 'row', gap: '0.5rem' }}>
-                <Label htmlFor="length">Dimensions (optional, cm)</Label>
+                <Label htmlFor="length">Dimensions (cm)</Label>
                 <FieldWrapper>
                     <StyledInput
                         id="length"

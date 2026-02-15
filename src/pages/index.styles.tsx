@@ -33,8 +33,10 @@ export const StyledIndexContainer = styled.div`
 export const MainContentWrapper = styled.div`
     display: flex;
     flex-direction: column;
-    flex: 1; 
     width: 100%; 
-    overflow-x: hidden; 
     margin-bottom: 2rem;
+
+    @media (min-width: 1024px) {
+        overflow-x: hidden;
+    }
 `

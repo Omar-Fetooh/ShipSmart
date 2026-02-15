@@ -7,8 +7,7 @@ const shimmer = keyframes`
 
 export const ResultsContainer = styled.div`
     margin-top: 2rem;
-    width: 80%;
-    max-width: 1200px;
+    width: 100%;
     margin: 2rem auto ;
     padding: 0 1rem; 
     display: flex;
@@ -16,6 +15,7 @@ export const ResultsContainer = styled.div`
     justify-content: center;
     @media (min-width: 768px) {
         padding: 0 2rem;
+        max-width: 1200px;
     }
 `;
 
@@ -80,7 +80,7 @@ export const SkeletonLogo = styled(SkeletonBase)`
     border-radius: 0.75rem;
 `;
 
-export const SkeletonText = styled(SkeletonBase)<{ width?: string; height?: string }>`
+export const SkeletonText = styled(SkeletonBase) <{ width?: string; height?: string }>`
     width: ${props => props.width || "100%"};
     height: ${props => props.height || "0.75rem"};
     border-radius: 0.25rem;
