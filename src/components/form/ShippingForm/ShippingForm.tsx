@@ -103,18 +103,22 @@ export const ShippingForm = ({onSearch}: {onSearch: () => void}) => {
     } = watchedValues;
 
     useEffect(() => {
-        setQuoteData({
-            originCountryName: originCountryName || "",
-            originCityName: originCityName || "",
-            destinationCountryName: destinationCountryName || "",
-            destinationCityName: destinationCityName || "",
-            weight: weight || 0,
-            dimensions: {
-                length: dimensions?.length || 0,
-                width: dimensions?.width || 0,
-                height: dimensions?.height || 0,
-            },
-        });
+        const timer = setTimeout(() => {
+            setQuoteData({
+                originCountryName: originCountryName || "",
+                originCityName: originCityName || "",
+                destinationCountryName: destinationCountryName || "",
+                destinationCityName: destinationCityName || "",
+                weight: weight || 0,
+                dimensions: {
+                    length: dimensions?.length || 0,
+                    width: dimensions?.width || 0,
+                    height: dimensions?.height || 0,
+                },
+            });
+        }, 500);
+
+        return () => clearTimeout(timer);
     }, [
         originCountryName,
         originCityName,
