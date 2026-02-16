@@ -10,7 +10,8 @@ import {
     SkeletonContent,
     SkeletonText,
     SkeletonDivider,
-    SkeletonFooter
+    SkeletonFooter,
+    EmptyMessage
 } from "./ResultsSection.styles";
 
 interface CourierResult {
@@ -52,7 +53,22 @@ function SkeletonCard() {
 }
 
 export function ResultsSection({ results, loading }: ResultsSectionProps) {
+    console.log("results",results);
+
+
     if (!loading && !results) return null;
+
+    if (!loading && results && results.length === 0) {
+        return (
+            <ResultsContainer>
+                <Title>No rates found</Title>
+                <EmptyMessage>
+                    No available couriers for this route. <br />
+                    Try changing the package dimensions or weight.
+                </EmptyMessage>
+            </ResultsContainer>
+        );
+    }
 
     const cheapestId = results?.length
         ? results.reduce((min, c) => (c.totalPrice < min.totalPrice ? c : min), results[0]).id

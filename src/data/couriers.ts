@@ -9,7 +9,13 @@ export interface CourierResult {
   currency: string;
 }
 
-export function generateMockResults(isDomestic: boolean): CourierResult[] {
+export function generateMockResults(isDomestic: boolean, weight: number): CourierResult[] {
+  // Simulate empty state if weight is huge (e.g. > 500kg)
+  if (weight > 500) {
+    console.log("weight",weight);
+    return [];
+  }
+
   const multiplier = isDomestic ? 1 : 4;
   return [
     {

@@ -28,7 +28,9 @@ const Index = () => {
         setResults(null);
         setTimeout(() => {
             const isDomestic = quoteData.originCountryName === quoteData.destinationCountryName;
-            setResults(generateMockResults(isDomestic));
+            const results = generateMockResults(isDomestic, quoteData.weight || 0);
+            
+            setResults(results);
             setLoading(false);
         }, 1800);
     }, [quoteData.originCountryName, quoteData.destinationCountryName]);

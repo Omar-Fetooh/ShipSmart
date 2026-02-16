@@ -108,3 +108,15 @@ export const SkeletonFooter = styled.div`
     justify-content: space-between;
     align-items: center;
 `;
+
+export const EmptyMessage = styled.div`
+    text-align: center;
+    padding: 3rem;
+    color: #4b5563;
+    font-size: 1.125rem;
+    background-color: #f9fafb;
+    border-radius: 1rem;
+    border: 1px dashed #d1d5db;
+    width: 100%;
+    margin-top: 1rem;
+`;

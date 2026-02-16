@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeft, ChevronRight, Package } from "lucide-react";
+import { ChevronLeft, ChevronRight, Package, Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import styled from "styled-components";
@@ -86,8 +86,8 @@ export const ShippingForm = ({onSearch}: {onSearch: () => void}) => {
             originCityName: "",
             destinationCountryName: "",
             destinationCityName: "",
-            weight: 0,
-            dimensions: { length: 0, width: 0, height: 0 },
+            weight: undefined,
+            dimensions: { length: undefined, width: undefined, height: undefined },
         },
     });
 
@@ -209,7 +209,7 @@ export const ShippingForm = ({onSearch}: {onSearch: () => void}) => {
                             </PrimaryButton>
                         ) : (
                             <SuccessButton type="submit" disabled={!isStepValid()}>
-                                Get Quote
+                             <Search/>   Search Rates
                             </SuccessButton>
                         )}
                     </ButtonGroup>
